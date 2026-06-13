@@ -17,6 +17,14 @@
 #define PIN_BATT_1 27
 #define PIN_BATT_2 28
 
+// RCレシーバー用
+#define PIN_RC_CH1 34  // CH1: Steering
+#define PIN_RC_CH2 35  // CH2: Throttle
+#define RC_DEADBAND 25 // ニュートラルの遊び
+#define RC_MIN 1000
+#define RC_MAX 2000
+#define RC_CENTER 1500
+
 //絶対に設定しろ!!!!!!!
 #define ROS_DOMAIN_ID 90
 
@@ -24,11 +32,11 @@
 
 //足回り速度制御用
 //足回り速度制御用
-double RKP = 60.0;
-double RKI = 30.0;
+double RKP = 30.0;
+double RKI = 0.0;
 double RKD = 10.0;
-double LKP = 60.0;
-double LKI = 30.0;
+double LKP = 30.0;
+double LKI = 0.0;
 double LKD = 10.0;
 
 //車体パラメータ

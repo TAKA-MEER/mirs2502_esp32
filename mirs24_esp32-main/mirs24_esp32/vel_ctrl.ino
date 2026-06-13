@@ -108,7 +108,7 @@ void PID_control(){
     digitalWrite(PIN_DIR_R, LOW);
   }else{
     r_pwm *= -1;
-    digitalWrite(PIN_DIR_R,HIGH);
+    digitalWrite(PIN_DIR_R, HIGH);
   }
   if(l_pwm >= 0){
     digitalWrite(PIN_DIR_L, HIGH);
@@ -158,6 +158,7 @@ void vel_ctrl_set() {
 
   curr_vel_msg.data.size = 2; // メッセージ配列のサイズを2に設定
   curr_vel_msg.data.data = (double *)malloc(curr_vel_msg.data.size * sizeof(double)); // 配列のメモリを確保
+
   curr_vel_msg.data.data[0] = 0;
   curr_vel_msg.data.data[1] = 0;
 

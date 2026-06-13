@@ -36,6 +36,8 @@ void reset_service_callback(const void * req, void * res);
 void motor_ctrl_callback(const void * req, void * res); // Added callback
 static void IRAM_ATTR enc_change_l();
 static void IRAM_ATTR enc_change_r();
+void rc_receiver_setup();
+void get_combined_vel(float &lin_x, float &ang_z);
 // --- ここまで追加 ---
 
 
@@ -127,6 +129,7 @@ void setup() {
 
   encoder_open();
   vlt_setup();
+  rc_receiver_setup();
   
   delay(500);
 }

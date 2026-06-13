@@ -1,6 +1,16 @@
 // 他のファイルで定義されたグローバル変数を参照することを宣言
 extern DRAM_ATTR volatile int32_t count_l;
 extern DRAM_ATTR volatile int32_t count_r;
+extern float linear_x;
+extern float angular_z;
+extern double r_vel_cmd;
+extern double l_vel_cmd;
+extern double r_vel;
+extern double l_vel;
+extern double vlt_1;
+extern double vlt_2;
+extern uint32_t lastCalledAt;
+extern double WHEEL_BASE;
 
 
 //ノードのタイマーコールバック関数
@@ -8,6 +18,13 @@ void timer_callback(rcl_timer_t * timer, int64_t last_call_time)
 {  
   RCLC_UNUSED(last_call_time);
   if (timer != NULL) {
+    // RC操作があれば速度指令を上書き/追加
+    get_combined_vel(linear_x, angular_z);
+
+    // 目標の左右車輪速度を計算 (ROSまたはRCの結果を使用)
+    r_vel_cmd = (double)linear_x + WHEEL_BASE / 2.0 * (double)angular_z;
+    l_vel_cmd = (double)linear_x - WHEEL_BASE / 2.0 * (double)angular_z;
+
     //PID計算
     PID_control();
     //エンコーダーデータを格納
@@ -39,12 +56,10 @@ void cmd_vel_Callback(const void * msgin) {
   control_mode = 0;
 
   // linear.x と angular.z のデータを取得
-  linear_x = vel_msg->linear.x;
-  angular_z = vel_msg->angular.z;
+  linear_x = (float)vel_msg->linear.x;
+  angular_z = (float)vel_msg->angular.z;
 
-  //  目標速度計算
-  r_vel_cmd = linear_x + WHEEL_BASE / 2 * angular_z;
-  l_vel_cmd = linear_x - WHEEL_BASE / 2 * angular_z;
+  // 目標速度の計算は timer_callback で RC入力と統合して行うようにしたためここでは行わない
 
   // WatchDog用 最後に呼び出された時間を格納
   lastCalledAt = millis();
